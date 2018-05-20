@@ -1,9 +1,10 @@
 # Notas
 
-* C++
+## C++
 * [Clang](Clang)
 * CMake
 * [Debian](Debian)
+
 * * [Bash](Bash)
 * * [Config](Config)
 * * [Fonts](Fonts)
