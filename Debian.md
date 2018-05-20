@@ -1,5 +1,0 @@
-*  [Bash](Bash)
-*  [Config](Config)
-*  [Fonts](Fonts)
-*  [IPv6](IPv6)
-*  [WiFi](WiFi)
