@@ -3,6 +3,6 @@
 * C++
 * [Clang](Clang)
 * CMake
-* [Debian](Debian/Debian)
+* [Debian](Debian)
 * [Git](Git)
 * [VScode](VScode)
