@@ -2,7 +2,7 @@
 
 Editar el archivo ```/etc/bash.bashrc```:
 
-```shell
+```bash
 vim /etc/bash.bashrc
 ```
 
