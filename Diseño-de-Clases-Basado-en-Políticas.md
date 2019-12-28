@@ -176,3 +176,5 @@ Tenga en cuenta que las políticas son bastante diferentes de las meras funcione
 Por supuesto, las características de las políticas también las hacen inadecuadas para el enlace dinámico y las interfaces binarias, por lo que, en esencia, las políticas y las interfaces clásicas no compiten.
 
 ## Implementación de clases de políticas con funciones miembro de plantilla
+
+Una alternativa al uso de parámetros de plantillas de plantillas es usar funciones miembro de plantilla junto con clases simples. Es decir, la implementación de la política es una clase simple (a diferencia de una clase de plantilla) pero tiene uno o más miembros con plantilla.
