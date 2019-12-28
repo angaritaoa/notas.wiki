@@ -4,4 +4,4 @@
   * [El beneficio de las plantillas](El-beneficio-de-las-plantillas)
   * [Políticas y clases de políticas](Políticas-y-clases-de-políticas)
     * [Implementación de clases de políticas con parámetros de plantilla](Implementación-de-clases-de-políticas-con-parámetros-de-plantilla)
-	* Implementación de clases de políticas con funciones miembro de plantilla
+	* [Implementación de clases de políticas con funciones miembro de plantilla](Implementación-de-clases-de-políticas-con-funciones-miembro-de-plantilla)
