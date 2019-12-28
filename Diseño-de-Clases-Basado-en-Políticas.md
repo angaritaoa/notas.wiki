@@ -1,5 +1,3 @@
-# Diseño de clases basado en políticas
-
 Descripción de las **políticas** y las **clases de políticas**, importantes técnicas de diseño de clases que permiten la creación de bibliotecas flexibles y altamente reutilizables. En resumen, el diseño de clases basado en políticas fomenta el emsamblaje de una clase con un comportamiento complejo de muchas clases pequeñas llamadas políticas, cada una de las cuales se ocupa de un solo aspecto conductual o estructural.  Una política establece una interfaz relacionada con un problema específico.  Puede implementar políticas de varias maneras siempre que respete la interfaz de políticas.
 
 Debido a que puede mezclar y combinar políticas, puede lograr un conjunto combinatorio de comportamientos mediante el uso de un pequeño núcleo de componentes elementales.
@@ -24,7 +22,7 @@ En una interfaz grande que lo abarca todo, es muy difícil hacer cumplir tales r
 
 Los diseños imponen **restricciones**; en consecuencia, las bibliotecas orientadas al diseño deben ayudar a los diseños creados por el usuario a imponer sus propias restricciones predefinidas.
 
-## El beneficio de la plantillas
+## El beneficio de las plantillas
 
 Las plantillas son un buen candidato para hacer frente a los comportamientos combinatorios porque generan código en tiempo de compilación en función de los tipos proporcionados por el usuario.
 
@@ -161,3 +159,20 @@ class WidgetManager : public CreationPolicy<Widget> {
 	}
 };
 ```
+
+¿El uso de políticas te da una ventaja? A primera vista, no mucho. Por un lado, todas las implementaciones de la política `Creator` son trivialmente simples. El autor de `WidgetManager` ciertamente podría haber escrito el código de creación en línea y evitar la molestia de hacer de `WidgetManager` una plantilla.
+
+Pero el uso de políticas le da una gran flexibilidad a `WidgetManager`. Primero, puede cambiar las políticas desde el exterior tan facilmente como cambiar un argumento de plantilla cuando crea una instancia de `WidgetManager`. En segundo lugar, puede proporcionar sus propias políticas especificas de su aplicación concreta. Puede usar `new`, `malloc`, prototipos o una biblioteca de asignación de memoria peculiar que solo usa sus sistema. Es como si `WidgetManager` fuera un pequeño motor de generación de código, y usted configura las formas en que genera el código.
+
+Para facilitar la vida de los desarrolladores de aplicaciones, el autor de `WidgetManager` podría definir una batería de políticas de uso frecuente y proporcionar un argumento de plantilla predeterminado para la política que se usa más comúnmente:
+
+```c++
+template <template <class> class CreationPolicy = OperatorNewCreator>
+class WidgetManager ...
+```
+
+Tenga en cuenta que las políticas son bastante diferentes de las meras funciones virtuales. Las funciones virtuales prometen un efecto similar: el implementador de una clase define funciones de nivel superior en términos de funciones virtuales primitivas y permite al usuario anular el comportamiento de esas primitivas. Sin embargo, como se muestra arriba, las políticas vienen con conocimiento de tipo enriquecido y enlace estático, que son ingredientes esenciales para los diseños de edificios. ¿No están los diseños llenos de reglas que dictan antes del tiempo de ejecución cómo interactúan los tipos entre sí y que puedes y qué no puedes hacer? Las políticas le permiten generar diseños mediante la combinación de opciones simples de una manera segura. Además, debido a que el enlace entre una clase de host y sus políticas se realiza en tiempo de compilación, el código es escrito y eficiente, comparable a su equivalente artesanal.
+
+Por supuesto, las características de las políticas también las hacen inadecuadas para el enlace dinámico y las interfaces binarias, por lo que, en esencia, las políticas y las interfaces clásicas no compiten.
+
+## Implementación de clases de políticas con funciones miembro de plantilla
