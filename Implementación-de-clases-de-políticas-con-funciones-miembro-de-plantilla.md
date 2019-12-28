@@ -1,0 +1,1 @@
+Una alternativa al uso de parámetros de plantillas de plantillas es usar funciones miembro de plantilla junto con clases simples. Es decir, la implementación de la política es una clase simple (a diferencia de una clase de plantilla) pero tiene uno o más miembros con plantilla.
