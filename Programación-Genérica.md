@@ -1,4 +1,4 @@
-* [Diseño de clases basado en políticas](Diseño-de-clases-basado-en-políticas)
+* [Diseño de clases basado en políticas](Diseño-de-Clases-Basado-en-Políticas)
   * [La multiplicidad del diseño de software](La-multiplicidad-del-diseño-de-software)
   * [La falla de la interfaz Todo en Uno](La-falla-de-la-interfaz-Todo-en-Uno)
   * [El beneficio de las plantillas](El-beneficio-de-las-plantillas)
