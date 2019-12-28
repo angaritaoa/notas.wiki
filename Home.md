@@ -4,6 +4,6 @@
 
 ### Diseño de Programación Genérica
 
-* [Diseño de Clases Basado en Políticas](diseno_clases_basado_politicas)
+* [Diseño de Clases Basado en Políticas](Diseño-de-Clases-Basado-en-Políticas)
 
 ### Diseño de Patrones Aplicados
